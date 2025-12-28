@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Plagas – Contadino</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <style>
+        .carrusel {
+            position: relative;
+            max-width: 550px;
+            margin: 40px auto;
+        }
+
+        .carrusel img {
+            width: 100%;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .carrusel img.activo {
+            display: block;
+        }
+
+        .flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffffffcc;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .flecha:hover { background: white; }
+        .flecha.izq { left: -20px; }
+        .flecha.der { right: -20px; }
+
+        .puntos {
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .puntos span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #bbb;
+            border-radius: 50%;
+            margin: 0 4px;
+            cursor: pointer;
+        }
+
+        .puntos .activo { background: #5E7C5A; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../plantines/plantines.html">Plantines</a></li>
+            <li><a href="../semillas/semillas.html">Semillas</a></li>
+            <li><a href="asesor.html" class="activo">Asesoramiento</a></li>
+            <li><a href="../quienes-somos/quienes.html">Quiénes Somos</a></li>
+        </ul>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <section class="encabezado-interno">
+        <h1>Control de Plagas</h1>
+        <p>Prevenir, equilibrar, respetar la vida</p>
+    </section>
+
+    <section class="contenedor">
+
+        <h2>Cómo manejar plagas sin perder la agroecología</h2>
+        <p class="intro">
+            La clave no es matar, sino **equilibrar**. Una huerta sana convive con insectos, hongos y microvida.
+        </p>
+
+        <!-- CARRUSEL -->
+        <div class="carrusel">
+            <img src="img/plagas/plaga1.jpg" class="activo">
+            <img src="img/plagas/plaga2.jpg">
+            <img src="img/plagas/plaga3.jpg">
+            <img src="img/plagas/plaga4.jpg">
+
+            <button class="flecha izq" onclick="mover(-1)">❮</button>
+            <button class="flecha der" onclick="mover(1)">❯</button>
+        </div>
+
+        <div class="puntos">
+            <span onclick="irA(0)" class="activo"></span>
+            <span onclick="irA(1)"></span>
+            <span onclick="irA(2)"></span>
+            <span onclick="irA(3)"></span>
+        </div>
+
+        <script>
+            let indice = 0;
+            const imagenes = document.querySelectorAll(".carrusel img");
+            const puntos = document.querySelectorAll(".puntos span");
+
+            function mostrar() {
+                imagenes.forEach(img => img.classList.remove("activo"));
+                puntos.forEach(p => p.classList.remove("activo"));
+
+                imagenes[indice].classList.add("activo");
+                puntos[indice].classList.add("activo");
+            }
+
+            function mover(n) {
+                indice = (indice + n + imagenes.length) % imagenes.length;
+                mostrar();
+            }
+
+            function irA(n) {
+                indice = n;
+                mostrar();
+            }
+        </script>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Contadino – Huerta urbana simple y al alcance de todos.
+    </footer>
+
+</body>
+</html>
